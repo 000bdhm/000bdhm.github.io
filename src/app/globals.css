@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-bricolage);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+.dark {
+  --background: #060606;
+  --foreground: #ecece8;
+  --card: #0d0d0d;
+  --card-foreground: #f2f2f2;
+  --popover: #0f0f0f;
+  --popover-foreground: #f2f2f2;
+  --primary: #ecece8;
+  --primary-foreground: #060606;
+  --secondary: #161616;
+  --secondary-foreground: #f2f2f2;
+  --muted: #151515;
+  --muted-foreground: #8f8f8a;
+  --accent: #171717;
+  --accent-foreground: #f2f2f2;
+  --destructive: #f2f2f2;
+  --border: rgba(255, 255, 255, 0.11);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: rgba(255, 255, 255, 0.35);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.3em); filter: blur(14px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.hero-letter {
+  animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 150ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter { animation: none; }
+}
+.fade-hero {
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 80% 50%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 85% at 80% 50%, #000 35%, transparent 78%);
+}
+.fade-right {
+  -webkit-mask-image: radial-gradient(ellipse 70% 110% at 100% 50%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 110% at 100% 50%, #000 20%, transparent 75%);
+}
+@media (max-width: 767px) {
+  .fade-hero {
+    -webkit-mask-image: radial-gradient(ellipse 90% 38% at 75% 6%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 90% 38% at 75% 6%, #000 30%, transparent 85%);
+  }
+  .fade-right {
+    -webkit-mask-image: radial-gradient(ellipse 80% 90% at 80% 30%, #000 25%, transparent 80%);
+    mask-image: radial-gradient(ellipse 80% 90% at 80% 30%, #000 25%, transparent 80%);
+  }
+}
+.gh-l0 { background-color: rgba(57, 211, 83, 0.12); }
+.gh-l1 { background-color: #0f5a32; }
+.gh-l2 { background-color: #108a3e; }
+.gh-l3 { background-color: #26a641; }
+.gh-l4 { background-color: #39d353; }
+.hero-wall {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  perspective: 850px;
+  --cell: clamp(2.75rem, 5.2vw, 5.5rem);
+  --gap: calc(var(--cell) * 0.15);
+}
+.hero-wall-tilt {
+  position: absolute;
+  left: -110%;
+  right: -40%;
+  top: -90%;
+  transform: translateZ(160px) rotateX(24deg) rotateY(-16deg) rotateZ(-8deg);
+  transform-style: preserve-3d;
+}
+/* Block layout with fixed row heights: rows are stacked, never squeezed. */
+.gh-row {
+  display: block;
+  height: var(--cell);
+  margin-bottom: var(--gap);
+  overflow: hidden;
+}
+.gh-track { display: flex; width: max-content; height: var(--cell); }
+.gh-cell {
+  display: block;
+  flex-shrink: 0;
+  width: var(--cell);
+  height: var(--cell);
+  margin-right: var(--gap);
+  border-radius: 8px;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--background) 0%, transparent 14%),
+    radial-gradient(ellipse 34% 46% at 28% 54%, rgba(6, 6, 6, 0.88) 0%, rgba(6, 6, 6, 0.78) 50%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .hero-scrim {
+    background:
+      linear-gradient(to top, var(--background) 0%, transparent 14%),
+      rgba(6, 6, 6, 0.62);
+  }
+}
+.hero-copy h1, .hero-copy p { text-shadow: 0 2px 28px rgba(0, 0, 0, 0.75), 0 0 6px rgba(0, 0, 0, 0.5); }
+@keyframes track-front {
+  to { transform: translate3d(-33.3333%, 0, 0); }
+}
+@keyframes track-back {
+  from { transform: translate3d(-33.3333%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.track-front, .track-back {
+  animation: track-front var(--dur, 100s) linear infinite;
+  will-change: transform;
+}
+.track-back { animation-name: track-back; }
+@media (prefers-reduced-motion: reduce) {
+  .track-front, .track-back { animation: none; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+
