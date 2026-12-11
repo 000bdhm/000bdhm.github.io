@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // GitHub Pages serves static files only, so the build exports to `out`.
+  output: "export",
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export cannot use PPR, so these server features stay off.
   // Allow the dev server to be reached over loopback and Tailscale.
   allowedDevOrigins: [
     "127.0.0.1",
