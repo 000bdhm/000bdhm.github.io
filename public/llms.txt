@@ -1,0 +1,33 @@
+# Uğur
+
+> Uğur is a senior developer based in Ankara, Turkey (GMT+3). He builds fast, quiet products: performance-focused interfaces, backend APIs, and the last ten percent of polish. This is his personal portfolio site, available in English and Turkish (switched in the browser).
+
+Uğur (also written "uğur", GitHub handle 000bdhm) works on web interfaces, backend APIs and open-source tools. The site is a single page with three sections: About, Projects and Contact.
+
+## Site
+
+- [Portfolio](https://bdhm.dev/): Single-page portfolio with About, Projects and Contact sections.
+- [About](https://bdhm.dev/#about): How he works. Performance is a feature, APIs that age well, and code built to be maintained.
+- [Projects](https://bdhm.dev/#projects): Selected open-source and personal projects.
+- [Contact](https://bdhm.dev/#contact): Email contact@bdhm.dev.
+
+## Projects
+
+- [iprotate](https://iprotate.bdhm.dev/): Open-source app that routes traffic through Tor and rotates the exit IP every two minutes. Works system-wide or per-app, with a CLI and desktop app that verify each exit and restore the direct connection on quit. Stack: Tor, Node.js, Electron, CLI. Role: creator.
+- [catapi](https://github.com/000bdhm/catapi): Random cat GIF API for Discord. No-cache headers give a fresh cat on every webhook request, plus a /cat slash command that uploads a new file each time. Stack: Node.js, Vercel, Discord. Role: backend API.
+- [Portfolio source](https://github.com/000bdhm/000bdhm.github.io): The source of this site. Role: design and build.
+- [meteor-client](https://github.com/000bdhm/meteor-client): Fork of MeteorDevelopment/meteor-client, a Fabric utility mod for Minecraft. Stack: Java, Fabric, Gradle.
+
+## Contact
+
+- Email: contact@bdhm.dev
+- [GitHub](https://github.com/000bdhm)
+- Location: Ankara, Turkey (GMT+3)
+
+## Optional
+
+- [Sitemap](https://bdhm.dev/sitemap.xml)
+
+## Türkçe özet
+
+Uğur, Ankara'da yaşayan kıdemli bir yazılım geliştiricidir. Hızlı ve gösterişsiz ürünler geliştirir: performans odaklı arayüzler, sağlam arka uç API'leri ve son rötuşlara verilen önem. İletişim: contact@bdhm.dev

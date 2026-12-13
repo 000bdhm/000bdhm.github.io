@@ -9,6 +9,6 @@
   // the files from `out`. No server runtime and no OpenNext adapter is needed.
   "assets": {
     "directory": "./out",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   }
 }

@@ -65,15 +65,15 @@ const en = {
 
 const tr: typeof en = {
   meta: {
-    title: "Uğur — Kıdemli Geliştirici",
+    title: "Uğur — Kıdemli Yazılım Geliştirici",
     description:
-      "Hızlı ve sade ürünler geliştiren kıdemli geliştirici. Performans, arka uç API’leri ve son yüzde onluk cila.",
+      "Hızlı ve sade ürünler geliştiren kıdemli yazılım geliştirici. Performans, arka uç API’leri ve son rötuşlara verilen önem.",
   },
   nav: { about: "Hakkımda", projects: "Projeler", contact: "İletişim" },
   hero: {
     headline: (name: string) =>
-      `Ben ${name}, kıdemli bir geliştiriciyim.`,
-    tagline: "Hızlı arayüzler, sağlam API’ler ve son yüzde onluk cila.",
+      `Ben ${name}, kıdemli bir yazılım geliştiriciyim.`,
+    tagline: "Hızlı arayüzler, sağlam API’ler ve son detayına kadar özenli işçilik.",
     cta: "Projelerimi gör",
   },
   projects: { title: "Projelerim" },
@@ -83,25 +83,25 @@ const tr: typeof en = {
       before: "",
       highlight: "Hızlı",
       after:
-        " hissettiren ve sessiz kalan ürünler geliştiriyorum — anında yüklenen arayüzler, sizi şaşırtmayan API’ler ve çoğu kişinin atladığı son yüzde onluk cila.",
+        " hissettiren, gösterişsiz ürünler geliştiriyorum: anında yüklenen arayüzler, beklenmedik davranmayan API’ler ve çoğu kişinin atladığı son rötuşlar.",
     },
     principles: [
       {
         title: "Performans bir özelliktir",
-        body: "Yükleme bütçeleri, sorgu planları ve yerleşim kararlılığı erken belirlenir; çünkü kullanıcılar hızı, başka her şeyden önce hisseder.",
+        body: "Yükleme bütçeleri, sorgu planları ve düzen kararlılığı en başta netleştirilir; çünkü kullanıcılar hızı, başka her şeyden önce hisseder.",
       },
       {
-        title: "Yaşlanmayı bilen API’ler",
-        body: "Net sözleşmeler, öngörülebilir hatalar ve ön yüzle arka yüzün farklı hızlarda ilerlemesine izin veren sürümleme.",
+        title: "Zamana dayanıklı API’ler",
+        body: "Net sözleşmeler, öngörülebilir hata yönetimi ve ön uç ile arka ucun birbirinden bağımsız ilerlemesini sağlayan sürümleme.",
       },
       {
-        title: "Bakımı kolay olacak şekilde",
-        body: "Küçük, yayınlanabilir adımlar, önemli yerlerde sıkıcı teknoloji ve bir sonraki kişinin tur atmadan devralabileceği kod.",
+        title: "Sürdürülebilir olması için",
+        body: "Küçük ve yayınlanabilir adımlar, kritik noktalarda köklü ve sade teknolojiler, ayrıca bir sonraki geliştiricinin ek açıklama gerektirmeden devralabileceği kod.",
       },
     ],
   },
   contact: {
-    title: "Merhaba de",
+    title: "Merhaba deyin",
     copy: "E-postayı kopyala",
     copied: "Kopyalandı",
   },

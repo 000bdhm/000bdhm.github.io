@@ -1,9 +1,11 @@
 export const site = {
   name: "Uğur",
+  /** Canonical origin (matches public/CNAME). Used for robots, sitemap and metadata. */
+  url: "https://bdhm.dev",
   email: "contact@bdhm.dev",
   github: "000bdhm",
   role: "Senior Developer",
-  location: "Istanbul, TR",
+  location: "Ankara, TR",
   timezone: "GMT+3",
   nav: [
     { label: "About", href: "#about" },
