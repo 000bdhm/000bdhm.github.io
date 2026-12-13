@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Build artifacts, not content.
-        disallow: ["/_next/", "/_not-found"],
+        disallow: ["/_next/", "/_not-found", "/404"],
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,
