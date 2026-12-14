@@ -1,8 +1,10 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
-
+/**
+ * Fade-up on scroll, done with CSS only. Content is visible by default, so the
+ * page still shows when JavaScript or the animation is not available.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -12,25 +14,13 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const style = {
+    "--reveal-delay": `${Math.round(delay * 60)}%`,
+  } as CSSProperties;
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{
-        duration: 0.65,
-        delay,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      }}
-    >
+    <div className={cn("reveal", className)} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }
