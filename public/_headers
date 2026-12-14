@@ -1,0 +1,7 @@
+# Cloudflare Workers Static Assets reads this file from the asset root (`out/`).
+# Next.js writes content-hashed files under /_next/static, so a URL never
+# changes its content. Cache them for a year and skip revalidation.
+# Without this, Cloudflare sends `max-age=0, must-revalidate` and a failed
+# revalidation leaves the page without CSS.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
